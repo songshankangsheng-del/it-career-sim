@@ -22,7 +22,7 @@
     <div class="max-w-3xl mx-auto px-4 py-12">
         <header class="text-center mb-12">
             <h1 class="text-3xl md:text-4xl font-bold mb-4"><span class="gradient-text">ITエンジニア</span><br>キャリア＆年収シミュレーター</h1>
-            <p class="text-gray-600">あなたの現在の学習状況から、到達可能なキャリアと想定年収を算出します。</p>
+            <p class="text-gray-600">学習状況と適性から、あなたのキャリアパスと想定年収を算出します。</p>
         </header>
 
         <!-- 入力フォームエリア -->
@@ -34,7 +34,7 @@
                         <input type="radio" name="language" value="Java" class="peer sr-only" checked>
                         <div class="p-4 text-center border-2 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 transition">
                             <span class="font-bold">Java</span>
-                            <p class="text-xs text-gray-500 mt-1">大規模開発・業務システム</p>
+                            <p class="text-xs text-gray-500 mt-1">大規模開発・業務系</p>
                         </div>
                     </label>
                     <label class="cursor-pointer">
@@ -91,20 +91,78 @@
                 </div>
             </div>
 
+            <!-- 新機能：適性診断セクション -->
+            <div class="mb-10 border-t pt-8">
+                <label class="block text-xl font-bold mb-6">4. あなたの志向性・適性チェック <span class="text-sm font-normal text-gray-500">※直感でお答えください</span></label>
+                
+                <div class="space-y-6">
+                    <!-- 質問1 -->
+                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                        <p class="font-bold mb-4 text-gray-800">Q1. チーム活動におけるあなたの立ち位置は？</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                                <input type="radio" name="q1" value="A" class="w-5 h-5 text-blue-600 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-gray-700">自ら率先してメンバーをまとめ、企画・推進するのが得意</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                                <input type="radio" name="q1" value="B" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                                <span class="ml-3 text-gray-700">リーダーを補佐し、与えられた役割を完璧にこなす方が好き</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 質問2 -->
+                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                        <p class="font-bold mb-4 text-gray-800">Q2. ビジネスに対する興味関心は？</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                                <input type="radio" name="q2" value="A" class="w-5 h-5 text-blue-600 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-gray-700">どうすれば売上が伸びるかなど、事業戦略やビジネスにも興味がある</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                                <input type="radio" name="q2" value="B" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                                <span class="ml-3 text-gray-700">売上よりも、目の前の複雑な技術的課題をパズル感覚で解くのが好き</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 質問3 -->
+                    <div class="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                        <p class="font-bold mb-4 text-gray-800">Q3. トラブル発生時のあなたの行動は？</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                                <input type="radio" name="q3" value="A" class="w-5 h-5 text-blue-600 focus:ring-blue-500" checked>
+                                <span class="ml-3 text-gray-700">すぐに関係各所に連絡を入れ、状況整理と交渉に動く</span>
+                            </label>
+                            <label class="flex items-center p-3 bg-white border rounded-lg cursor-pointer hover:bg-blue-50 transition">
+                                <input type="radio" name="q3" value="B" class="w-5 h-5 text-blue-600 focus:ring-blue-500">
+                                <span class="ml-3 text-gray-700">まずは一人でログやコードを読み込み、原因究明に没頭する</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <button onclick="calculate()" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold text-xl py-4 rounded-xl shadow-lg hover:shadow-xl hover:opacity-90 transition transform hover:-translate-y-1">
-                年収をシミュレーションする
+                キャリア適性と年収を診断する
             </button>
         </div>
 
         <!-- 結果表示エリア (初期非表示) -->
         <div id="resultArea" class="hidden fade-in">
             <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 mb-8 border-t-4 border-blue-500">
-                <h2 class="text-2xl font-bold text-center mb-6">シミュレーション結果</h2>
+                <h2 class="text-2xl font-bold text-center mb-6">診断・シミュレーション結果</h2>
                 
+                <div class="text-center mb-8 border-b pb-8">
+                    <p class="text-gray-500 text-sm mb-2">あなたのキャリア適性は...</p>
+                    <div id="resAptitudeTitle" class="text-2xl md:text-3xl font-bold mb-4"></div>
+                    <p id="resAptitudeDesc" class="text-gray-700 bg-gray-50 p-4 rounded-lg text-left"></p>
+                </div>
+
                 <div class="text-center mb-8">
                     <p class="text-gray-600 mb-2">選択言語: <span id="resLang" class="font-bold text-gray-800"></span> / 総学習時間: <span id="resTotalHours" class="font-bold text-gray-800"></span>時間</p>
-                    <p class="text-xl md:text-2xl mb-2">あなたの到達予測レベルは...</p>
-                    <div class="text-3xl md:text-4xl font-bold text-blue-600 bg-blue-50 py-4 rounded-xl my-4" id="resLevel"></div>
+                    <p class="text-lg mb-2">技術的な到達予測レベル</p>
+                    <div class="text-2xl md:text-3xl font-bold text-blue-600 bg-blue-50 py-3 rounded-xl my-3" id="resLevel"></div>
                 </div>
 
                 <div class="grid md:grid-cols-2 gap-6 mb-8">
@@ -127,24 +185,28 @@
                     <h3 class="text-xl font-bold text-yellow-800 mb-4 text-center">⚠️ 独学での限界を感じていませんか？</h3>
                     <p class="text-gray-700 mb-6 text-center">
                         <span id="resAdvice"></span><br>
-                        プロの現役エンジニアから直接フィードバックをもらい、実務レベルのポートフォリオを作成することが高年収への一番の近道です。
+                        あなたの適性を最大限に活かし、高年収を実現するための最短ルートはこちらです。
                     </p>
                     
-                    <!-- アフィリエイトリンク設置エリア -->
-                    <div class="space-y-4">
-                        <!-- A8.net / バリューコマース等のプログラミングスクールのリンクをここに貼る -->
-                        <a href="https://www.yahoo.co.jp/" target="_blank" class="block w-full bg-orange-500 text-white text-center font-bold py-4 rounded-xl hover:bg-orange-600 transition shadow-md">
-                            👉 【無料カウンセリング】未経験からプロを目指す〇〇スクール
+                    <!-- PM・マネジメント適性向けのアフィリエイトリンク (Aが多い人向け) -->
+                    <div id="affiliateManager" class="space-y-4 hidden">
+                        <!-- ここにハイクラス転職エージェント等の仮リンク -->
+                        <a href="https://www.yahoo.co.jp/" target="_blank" class="block w-full bg-purple-600 text-white text-center font-bold py-4 rounded-xl hover:bg-purple-700 transition shadow-md">
+                            👉 【無料登録】ハイクラスIT転職・PM候補の非公開求人を見る（仮）
                         </a>
-                        <!-- 転職エージェントのリンクをここに貼る -->
-                        <a href="#" target="_blank" class="block w-full bg-blue-600 text-white text-center font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-md">
-                            👉 【登録無料】IT特化型 〇〇転職エージェントに相談する
+                    </div>
+
+                    <!-- スペシャリスト適性向けのアフィリエイトリンク (Bが多い人向け) -->
+                    <div id="affiliateSpecialist" class="space-y-4 hidden">
+                        <!-- ここにプログラミングスクール等の仮リンク -->
+                        <a href="https://www.yahoo.co.jp/" target="_blank" class="block w-full bg-teal-600 text-white text-center font-bold py-4 rounded-xl hover:bg-teal-700 transition shadow-md">
+                            👉 【無料カウンセリング】実務レベルの技術を極めるプログラミングスクール（仮）
                         </a>
                     </div>
                 </div>
                 
                 <div class="text-center mt-6">
-                    <button onclick="reset()" class="text-gray-500 hover:text-gray-800 underline">やり直す</button>
+                    <button onclick="reset()" class="text-gray-500 hover:text-gray-800 underline font-bold">≪ 条件を変えて再診断する</button>
                 </div>
             </div>
         </div>
@@ -168,6 +230,18 @@
             const hours = parseInt(hoursInput.value);
             const months = parseInt(monthsInput.value);
             
+            // 適性チェックの集計
+            const q1 = document.querySelector('input[name="q1"]:checked').value;
+            const q2 = document.querySelector('input[name="q2"]:checked').value;
+            const q3 = document.querySelector('input[name="q3"]:checked').value;
+            
+            let aCount = 0;
+            if (q1 === 'A') aCount++;
+            if (q2 === 'A') aCount++;
+            if (q3 === 'A') aCount++;
+            
+            const isManager = aCount >= 2;
+
             // 計算ロジック
             const totalHours = hours * 30 * months;
             let level = "";
@@ -175,6 +249,7 @@
             let year3Salary = 0;
             let advice = "";
 
+            // 技術レベルの判定
             if (totalHours < 300) {
                 level = "IT基礎レベル (駆け出し準備)";
                 baseSalary = 240;
@@ -192,10 +267,32 @@
                 advice = "十分な学習時間を確保できていますが、コードの品質やモダンなアーキテクチャの知見を独学で証明するのは難しいフェーズです。";
             }
 
-            // 言語ごとの補正（適当なリアリティを持たせる）
+            // 言語ごとの補正
             if (lang === "Java" || lang === "Go" || lang === "Python") {
                 baseSalary += 20;
                 year3Salary += 50;
+            }
+
+            // 適性（マネジメント型かスペシャリスト型か）に応じた分岐処理
+            if (isManager) {
+                document.getElementById('resAptitudeTitle').textContent = "マネジメント・PM型 (ビジネスリーダー)";
+                document.getElementById('resAptitudeTitle').className = "text-2xl md:text-3xl font-bold text-purple-600 mb-4";
+                document.getElementById('resAptitudeDesc').textContent = "あなたは数十人規模のチームをまとめるリーダーシップや、事業開発・営業目線を持っています。コードを書くだけでなく、将来はプロジェクトマネージャー（PM）やCTOとして年収1,000万円以上を狙える逸材です。";
+                
+                // PM向けはさらに年収が伸びやすい補正
+                year3Salary += 80;
+
+                // 広告の出し分け
+                document.getElementById('affiliateManager').classList.remove('hidden');
+                document.getElementById('affiliateSpecialist').classList.add('hidden');
+            } else {
+                document.getElementById('resAptitudeTitle').textContent = "スペシャリスト・職人型 (テックリード)";
+                document.getElementById('resAptitudeTitle').className = "text-2xl md:text-3xl font-bold text-teal-600 mb-4";
+                document.getElementById('resAptitudeDesc').textContent = "あなたは一つの技術を深く追求し、難解なロジックを紐解く職人肌です。モダンな技術を極めるテックリードや、特定分野のスペシャリストとして、市場価値の高いエンジニアになれます。";
+                
+                // 広告の出し分け
+                document.getElementById('affiliateManager').classList.add('hidden');
+                document.getElementById('affiliateSpecialist').classList.remove('hidden');
             }
 
             // DOMの更新
@@ -211,23 +308,30 @@
             document.getElementById('resultArea').classList.remove('hidden');
 
             // グラフの描画
-            drawChart(baseSalary, year3Salary);
+            drawChart(baseSalary, year3Salary, isManager);
             
             // スクロール
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        function drawChart(base, year3) {
+        function drawChart(base, year3, isManager) {
             const ctx = document.getElementById('salaryChart').getContext('2d');
             
             if (chartInstance) {
                 chartInstance.destroy();
             }
 
-            // 単純な直線ではなく、経験を積むと伸びる曲線っぽく計算
             const year2 = Math.round(base + ((year3 - base) * 0.4));
             const year4 = Math.round(year3 + ((year3 - base) * 0.6));
-            const year5 = Math.round(year4 + ((year4 - year3) * 0.8));
+            let year5 = Math.round(year4 + ((year4 - year3) * 0.8));
+            
+            // マネジメント層は5年目の伸び率を高くする
+            if(isManager) {
+                year5 += 100; 
+            }
+
+            const chartColor = isManager ? 'rgb(147, 51, 234)' : 'rgb(13, 148, 136)'; // Purple for PM, Teal for Specialist
+            const bgColor = isManager ? 'rgba(147, 51, 234, 0.1)' : 'rgba(13, 148, 136, 0.1)';
 
             chartInstance = new Chart(ctx, {
                 type: 'line',
@@ -236,10 +340,10 @@
                     datasets: [{
                         label: '想定年収 (万円)',
                         data: [base, year2, year3, year4, year5],
-                        borderColor: 'rgb(59, 130, 246)',
-                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderColor: chartColor,
+                        backgroundColor: bgColor,
                         borderWidth: 3,
-                        pointBackgroundColor: 'rgb(59, 130, 246)',
+                        pointBackgroundColor: chartColor,
                         pointRadius: 5,
                         fill: true,
                         tension: 0.4
