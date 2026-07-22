@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ITエンジニア キャリア＆年収シミュレーター</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif; }
+        .gradient-text {
+            background: linear-gradient(to right, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fade-in { animation: fadeIn 0.8s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="max-w-3xl mx-auto px-4 py-12">
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold mb-4"><span class="gradient-text">ITエンジニア</span><br>キャリア＆年収シミュレーター</h1>
+            <p class="text-gray-600">あなたの現在の学習状況から、到達可能なキャリアと想定年収を算出します。</p>
+        </header>
+
+        <!-- 入力フォームエリア -->
+        <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 mb-8" id="inputArea">
+            <div class="mb-8">
+                <label class="block text-lg font-bold mb-4">1. メインで学習する言語を選んでください</label>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="language" value="Java" class="peer sr-only" checked>
+                        <div class="p-4 text-center border-2 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 transition">
+                            <span class="font-bold">Java</span>
+                            <p class="text-xs text-gray-500 mt-1">大規模開発・業務システム</p>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="language" value="Python" class="peer sr-only">
+                        <div class="p-4 text-center border-2 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 transition">
+                            <span class="font-bold">Python</span>
+                            <p class="text-xs text-gray-500 mt-1">AI・データ分析</p>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="language" value="JavaScript" class="peer sr-only">
+                        <div class="p-4 text-center border-2 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 transition">
+                            <span class="font-bold">JavaScript</span>
+                            <p class="text-xs text-gray-500 mt-1">Webフロントエンド</p>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="language" value="Ruby" class="peer sr-only">
+                        <div class="p-4 text-center border-2 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 transition">
+                            <span class="font-bold">Ruby</span>
+                            <p class="text-xs text-gray-500 mt-1">Webサービス開発</p>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="language" value="PHP" class="peer sr-only">
+                        <div class="p-4 text-center border-2 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 transition">
+                            <span class="font-bold">PHP</span>
+                            <p class="text-xs text-gray-500 mt-1">WordPress・Web制作</p>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="language" value="Go" class="peer sr-only">
+                        <div class="p-4 text-center border-2 rounded-xl peer-checked:border-blue-500 peer-checked:bg-blue-50 hover:bg-gray-50 transition">
+                            <span class="font-bold">Go</span>
+                            <p class="text-xs text-gray-500 mt-1">モダンバックエンド</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <label class="block text-lg font-bold mb-4">2. 1日あたりの平均学習時間</label>
+                <div class="flex items-center gap-4">
+                    <input type="range" id="hoursPerDay" min="1" max="10" value="3" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    <span class="text-2xl font-bold w-20 text-right text-blue-600"><span id="hoursVal">3</span><span class="text-base text-gray-500"> 時間</span></span>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <label class="block text-lg font-bold mb-4">3. 学習継続期間</label>
+                <div class="flex items-center gap-4">
+                    <input type="range" id="monthsDuration" min="1" max="24" value="6" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-600">
+                    <span class="text-2xl font-bold w-20 text-right text-blue-600"><span id="monthsVal">6</span><span class="text-base text-gray-500"> ヶ月</span></span>
+                </div>
+            </div>
+
+            <button onclick="calculate()" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold text-xl py-4 rounded-xl shadow-lg hover:shadow-xl hover:opacity-90 transition transform hover:-translate-y-1">
+                年収をシミュレーションする
+            </button>
+        </div>
+
+        <!-- 結果表示エリア (初期非表示) -->
+        <div id="resultArea" class="hidden fade-in">
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 mb-8 border-t-4 border-blue-500">
+                <h2 class="text-2xl font-bold text-center mb-6">シミュレーション結果</h2>
+                
+                <div class="text-center mb-8">
+                    <p class="text-gray-600 mb-2">選択言語: <span id="resLang" class="font-bold text-gray-800"></span> / 総学習時間: <span id="resTotalHours" class="font-bold text-gray-800"></span>時間</p>
+                    <p class="text-xl md:text-2xl mb-2">あなたの到達予測レベルは...</p>
+                    <div class="text-3xl md:text-4xl font-bold text-blue-600 bg-blue-50 py-4 rounded-xl my-4" id="resLevel"></div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <p class="text-gray-500 font-bold mb-2">就職直後の想定年収</p>
+                        <p class="text-3xl font-bold text-gray-800"><span id="resSalary1"></span><span class="text-lg"> 万円〜</span></p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
+                        <p class="text-gray-500 font-bold mb-2">3年後の想定年収 (順調に成長した場合)</p>
+                        <p class="text-3xl font-bold text-gray-800"><span id="resSalary3"></span><span class="text-lg"> 万円〜</span></p>
+                    </div>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-lg font-bold mb-4 text-center">キャリアパスと年収推移予測</h3>
+                    <canvas id="salaryChart" width="400" height="200"></canvas>
+                </div>
+
+                <div class="bg-yellow-50 p-6 rounded-xl border border-yellow-200">
+                    <h3 class="text-xl font-bold text-yellow-800 mb-4 text-center">⚠️ 独学での限界を感じていませんか？</h3>
+                    <p class="text-gray-700 mb-6 text-center">
+                        <span id="resAdvice"></span><br>
+                        プロの現役エンジニアから直接フィードバックをもらい、実務レベルのポートフォリオを作成することが高年収への一番の近道です。
+                    </p>
+                    
+                    <!-- アフィリエイトリンク設置エリア -->
+                    <div class="space-y-4">
+                        <!-- A8.net / バリューコマース等のプログラミングスクールのリンクをここに貼る -->
+                        <a href="https://www.yahoo.co.jp/" target="_blank" class="block w-full bg-orange-500 text-white text-center font-bold py-4 rounded-xl hover:bg-orange-600 transition shadow-md">
+                            👉 【無料カウンセリング】未経験からプロを目指す〇〇スクール
+                        </a>
+                        <!-- 転職エージェントのリンクをここに貼る -->
+                        <a href="#" target="_blank" class="block w-full bg-blue-600 text-white text-center font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-md">
+                            👉 【登録無料】IT特化型 〇〇転職エージェントに相談する
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="reset()" class="text-gray-500 hover:text-gray-800 underline">やり直す</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // スライダーの連動
+        const hoursInput = document.getElementById('hoursPerDay');
+        const hoursVal = document.getElementById('hoursVal');
+        hoursInput.addEventListener('input', (e) => { hoursVal.textContent = e.target.value; });
+
+        const monthsInput = document.getElementById('monthsDuration');
+        const monthsVal = document.getElementById('monthsVal');
+        monthsInput.addEventListener('input', (e) => { monthsVal.textContent = e.target.value; });
+
+        let chartInstance = null;
+
+        function calculate() {
+            // 値の取得
+            const lang = document.querySelector('input[name="language"]:checked').value;
+            const hours = parseInt(hoursInput.value);
+            const months = parseInt(monthsInput.value);
+            
+            // 計算ロジック
+            const totalHours = hours * 30 * months;
+            let level = "";
+            let baseSalary = 0;
+            let year3Salary = 0;
+            let advice = "";
+
+            if (totalHours < 300) {
+                level = "IT基礎レベル (駆け出し準備)";
+                baseSalary = 240;
+                year3Salary = 350;
+                advice = "総学習時間が300時間未満の場合、まだプログラミングの基礎文法を学んでいる段階です。実務に入るには圧倒的に学習量が足りません。";
+            } else if (totalHours < 800) {
+                level = "ジュニアエンジニア候補";
+                baseSalary = 300;
+                year3Salary = 450;
+                advice = "簡単なアプリケーションが作れるレベルです。しかし、企業の現場で求められるチーム開発や設計のスキルを独学で身につけるのは非常に困難です。";
+            } else {
+                level = "実務レベル (即戦力候補)";
+                baseSalary = 380;
+                year3Salary = 600;
+                advice = "十分な学習時間を確保できていますが、コードの品質やモダンなアーキテクチャの知見を独学で証明するのは難しいフェーズです。";
+            }
+
+            // 言語ごとの補正（適当なリアリティを持たせる）
+            if (lang === "Java" || lang === "Go" || lang === "Python") {
+                baseSalary += 20;
+                year3Salary += 50;
+            }
+
+            // DOMの更新
+            document.getElementById('resLang').textContent = lang;
+            document.getElementById('resTotalHours').textContent = totalHours;
+            document.getElementById('resLevel').textContent = level;
+            document.getElementById('resSalary1').textContent = baseSalary;
+            document.getElementById('resSalary3').textContent = year3Salary;
+            document.getElementById('resAdvice').textContent = advice;
+
+            // エリアの表示切替
+            document.getElementById('inputArea').classList.add('hidden');
+            document.getElementById('resultArea').classList.remove('hidden');
+
+            // グラフの描画
+            drawChart(baseSalary, year3Salary);
+            
+            // スクロール
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function drawChart(base, year3) {
+            const ctx = document.getElementById('salaryChart').getContext('2d');
+            
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            // 単純な直線ではなく、経験を積むと伸びる曲線っぽく計算
+            const year2 = Math.round(base + ((year3 - base) * 0.4));
+            const year4 = Math.round(year3 + ((year3 - base) * 0.6));
+            const year5 = Math.round(year4 + ((year4 - year3) * 0.8));
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['1年目', '2年目', '3年目', '4年目', '5年目'],
+                    datasets: [{
+                        label: '想定年収 (万円)',
+                        data: [base, year2, year3, year4, year5],
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: 'rgb(59, 130, 246)',
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 200
+                        }
+                    }
+                }
+            });
+        }
+
+        function reset() {
+            document.getElementById('resultArea').classList.add('hidden');
+            document.getElementById('inputArea').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
